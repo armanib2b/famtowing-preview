@@ -610,3 +610,5 @@ strong{font-weight:700}
 .q-check{width:72px;height:72px;margin:8px auto 4px;border-radius:50%;display:grid;place-items:center;font-size:2.2rem;background:var(--paper-2);color:var(--muted);transition:background-color .3s,color .3s,transform .3s var(--ease)}
 .q-booking.ok .q-check{background:#137a3a;color:#fff;transform:scale(1.06)}
 .q-booking[hidden],.q-manual[hidden]{display:none!important}
+
+.in-frame .pv-bar{display:none}

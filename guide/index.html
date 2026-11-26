@@ -2,126 +2,346 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>FAM Towing Website Update</title>
+<title>FAM Towing New Website Showcase</title>
+<meta name="description" content="Walkthrough of the new FAM Towing website: instant prices, Towbook booking, reviews and next steps. Built by ArmaniB2B.com.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,800..900&family=Barlow:wght@400;500;600;700&display=swap">
 <style>
-:root{--navy:#1b2a7a;--navy-d:#0f1747;--red:#d41f2d;--ink:#0e1430;--muted:#596079;--line:#d9dce8;--paper:#f6f5f1;--ok:#137a3a}
+:root{--navy:#1b2a7a;--navy-2:#2a3fae;--navy-d:#0f1747;--navy-dd:#0a1035;--red:#d41f2d;--red-d:#9f1420;--red-l:#ff4c5b;--ink:#0e1430;--muted:#596079;--line:#d9dce8;--paper:#f6f5f1;--paper-2:#eceef5;--ok:#137a3a;
+--stars:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cpath fill='%23fff' fill-opacity='.07' d='M16 5l3 6.8 7.4.7-5.6 4.9 1.7 7.3L16 21l-6.5 3.7 1.7-7.3-5.6-4.9 7.4-.7zM48 37l3 6.8 7.4.7-5.6 4.9 1.7 7.3L48 53l-6.5 3.7 1.7-7.3-5.6-4.9 7.4-.7z'/%3E%3C/svg%3E");
+--flagbar:linear-gradient(var(--navy),var(--navy)) left top/26% 100% no-repeat,repeating-linear-gradient(180deg,var(--red) 0 3px,#fff 3px 6px);
+--ease:cubic-bezier(.2,.7,.2,1);color-scheme:light}
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 15px/1.45 Barlow,system-ui,sans-serif}
-.page{max-width:860px;margin:0 auto;background:#fff;padding:0 0 26px;box-shadow:0 10px 40px -20px rgba(15,23,71,.4)}
-.bar{height:10px;background:linear-gradient(var(--navy),var(--navy)) left/26% 100% no-repeat,repeating-linear-gradient(180deg,var(--red) 0 2.5px,#fff 2.5px 5px)}
-header{background:var(--navy-d);color:#fff;padding:22px 32px 20px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
-h1,h2{font-family:Archivo,"Arial Black",sans-serif;font-stretch:112%;font-weight:900;text-transform:uppercase;margin:0;line-height:1}
-h1{font-size:30px}
-h1 span{color:#ff4c5b}
-header p{margin:6px 0 0;color:#c9cfe8;font-size:14px}
-.links{display:flex;gap:10px;flex-wrap:wrap}
-.links a{display:inline-block;background:var(--red);color:#fff;text-decoration:none;font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:9px 13px;border-radius:7px}
-.links a.alt{background:transparent;border:2px solid #fff;padding:7px 11px}
-main{padding:20px 32px 0;display:grid;grid-template-columns:1fr 1fr;gap:18px 28px}
-section{min-width:0}
-.full{grid-column:1/-1}
-h2{font-size:15px;color:var(--navy);letter-spacing:.02em;margin:0 0 8px;display:flex;align-items:center;gap:8px}
-h2::before{content:"\2605";color:var(--red);font-size:13px}
-ul{margin:0;padding:0;list-style:none}
-li{padding:4px 0 4px 24px;position:relative}
-li::before{position:absolute;left:0;top:4px;font-weight:800}
-.does li::before{content:"\2192";color:var(--red)}
-.yes li::before{content:"\2713";color:var(--ok)}
-.no li::before{content:"\00d7";color:var(--red);font-size:18px;top:1px}
-.todo{counter-reset:t}
-.todo li{counter-increment:t;padding-left:30px}
-.todo li::before{content:counter(t);background:var(--navy);color:#fff;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:12px;top:5px}
-.why{background:var(--paper);border-left:5px solid var(--red);border-radius:6px;padding:9px 12px;margin-top:8px;font-size:14px;color:#353b52}
-table{width:100%;border-collapse:collapse;font-size:14px}
-th,td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--line)}
-th{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.55 Barlow,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3{font-family:Archivo,"Arial Black",sans-serif;font-stretch:112%;font-weight:900;text-transform:uppercase;line-height:1;margin:0 0 .4em}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+.flag{height:10px;background:var(--flagbar)}
+.ico{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* hero */
+.hero{background:var(--navy-d) var(--stars);color:#fff;padding:46px 0 34px}
+.kicker{display:inline-flex;align-items:center;gap:8px;font:700 .8rem/1 Barlow,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--red-l);margin-bottom:14px}
+.hero h1{font-size:clamp(2.3rem,6vw,4.4rem)}
+.hero h1 em{font-style:normal;text-shadow:4px 4px 0 var(--red)}
+.hero p{color:#d6dbf2;max-width:40em;font-size:1.1rem;margin:0 0 24px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:.55em;font:800 .95rem/1 Barlow,sans-serif;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;border:2px solid transparent;border-radius:9px;padding:15px 18px;cursor:pointer;transition:transform .2s var(--ease),background-color .2s,color .2s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}
+.btn .ico{font-size:1.2em}
+.b-red{background:var(--red);color:#fff;box-shadow:0 4px 0 var(--red-d)}
+.b-white{background:#fff;color:var(--navy)}
+.b-ghost{border-color:rgba(255,255,255,.7);color:#fff;background:transparent}
+.b-ghost:hover{background:#fff;color:var(--navy)}
+.b-line{border-color:var(--navy);color:var(--navy);background:#fff}
+.stats{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:26px;color:#c9cfe8;font-weight:600;font-size:.95rem}
+.stats b{color:#fff}
+
+/* tabs */
+.tabs{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 8px 20px -16px rgba(15,23,71,.5)}
+.tabs .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.tabs .wrap::-webkit-scrollbar{display:none}
+.tab{flex:none;border:0;background:none;font:700 .95rem Barlow,sans-serif;color:var(--muted);padding:16px 14px 13px;border-bottom:3px solid transparent;cursor:pointer;display:flex;align-items:center;gap:8px}
+.tab .n{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--paper-2);color:var(--navy);font-size:.8rem}
+.tab[aria-selected="true"]{color:var(--navy);border-bottom-color:var(--red)}
+.tab[aria-selected="true"] .n{background:var(--red);color:#fff}
+.panel{padding:44px 0 56px}
+.panel[hidden]{display:none}
+.panel h2{font-size:clamp(1.7rem,3.6vw,2.5rem);color:var(--navy)}
+.lead{color:var(--muted);max-width:44em;margin:0 0 28px}
+.next{display:flex;justify-content:flex-end;margin-top:34px}
+
+/* overview cards */
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{background:#fff;border:2px solid var(--line);border-radius:14px;padding:20px 18px}
+.card .i{display:grid;place-items:center;width:46px;height:46px;border-radius:11px;background:var(--navy);color:#fff;font-size:1.4rem;margin-bottom:12px;box-shadow:3px 3px 0 var(--red)}
+.card h3{font-size:1rem;color:var(--navy);margin-bottom:.35em}
+.card p{margin:0;color:var(--muted);font-size:.95rem}
+
+/* walkthrough */
+.walk{display:grid;grid-template-columns:auto 1fr;gap:36px;align-items:start}
+.video{width:min(340px,80vw);border-radius:18px;overflow:hidden;background:#000;box-shadow:0 24px 50px -24px rgba(15,23,71,.7)}
+.video video{display:block;width:100%;height:auto}
+.vcap{font-size:.9rem;color:var(--muted);margin-top:10px;text-align:center}
+.slider{background:#fff;border:2px solid var(--line);border-radius:18px;padding:20px;display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center}
+.shot{width:min(300px,62vw);aspect-ratio:750/1624;border-radius:22px;border:8px solid var(--navy-dd);overflow:hidden;background:var(--paper-2);display:grid;place-items:center}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:top}
+.shot.wide{width:min(520px,72vw);aspect-ratio:800/300;border-width:6px;border-radius:12px}
+.scap .step{font:800 .8rem/1 Barlow,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--red);margin-bottom:8px}
+.scap h3{font-size:1.5rem;color:var(--navy)}
+.scap p{color:#353b52;margin:0 0 18px}
+.snav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sbtn{width:46px;height:46px;border-radius:50%;border:2px solid var(--navy);background:#fff;color:var(--navy);display:grid;place-items:center;font-size:1.3rem;cursor:pointer}
+.sbtn:hover{background:var(--navy);color:#fff}
+.dots{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.dot{width:11px;height:11px;border-radius:50%;border:0;background:var(--line);cursor:pointer;padding:0}
+.dot[aria-current="true"]{background:var(--red);width:26px;border-radius:6px}
+
+/* live demo */
+.demo{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center}
+.phone{width:390px;height:800px;max-width:92vw;border-radius:46px;background:var(--navy-dd);padding:14px;box-shadow:0 30px 60px -24px rgba(15,23,71,.75),inset 0 0 0 2px #2a3570;position:relative}
+.phone::before{content:"";position:absolute;top:22px;left:50%;transform:translateX(-50%);width:90px;height:22px;border-radius:12px;background:#000;z-index:2}
+.phone iframe{width:100%;height:100%;border:0;border-radius:34px;background:#fff}
+.warn{display:flex;gap:10px;align-items:flex-start;background:#fff4f4;border:2px solid #f3c6ca;border-radius:12px;padding:12px 14px;color:#7a1820;font-weight:600;font-size:.95rem;margin:18px 0}
+.try{list-style:none;padding:0;margin:0 0 20px}
+.try li{padding:7px 0 7px 32px;position:relative;border-bottom:1px solid var(--line)}
+.try li::before{content:"\2192";position:absolute;left:4px;color:var(--red);font-weight:800}
+
+/* towbook */
+.tb{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.box{background:#fff;border:2px solid var(--line);border-radius:14px;padding:20px 22px}
+.box h3{font-size:1.05rem;margin-bottom:.8em}
+.box ul{list-style:none;margin:0;padding:0}
+.box li{padding:6px 0 6px 30px;position:relative}
+.yes h3{color:var(--ok)}.no h3{color:var(--red)}
+.yes li::before{content:"\2713";position:absolute;left:4px;color:var(--ok);font-weight:900}
+.no li::before{content:"\00d7";position:absolute;left:5px;color:var(--red);font-weight:900;font-size:1.25rem;top:2px}
+.board{grid-column:1/-1;background:var(--navy-d) var(--stars);color:#fff;border-radius:14px;padding:22px}
+.board img{width:100%;border-radius:8px;border:4px solid #fff;display:block}
+.board p{color:#c9cfe8;margin:12px 0 0;font-size:.95rem}
+.why{grid-column:1/-1;background:var(--paper-2);border-left:6px solid var(--red);border-radius:10px;padding:16px 18px;color:#353b52}
+.flow{grid-column:1/-1;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-weight:700;color:var(--navy)}
+.flow span{background:#fff;border:2px solid var(--line);border-radius:999px;padding:9px 14px}
+.flow i{color:var(--red);font-style:normal;font-weight:900}
+
+/* prices */
+table{width:100%;border-collapse:collapse;background:#fff;border:2px solid var(--line);border-radius:14px;overflow:hidden}
+th,td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--line)}
+th{background:var(--navy);color:#fff;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase}
 td b{color:var(--navy)}
-.note{font-size:12.5px;color:var(--muted);margin:6px 0 0}
-.tag{display:inline-block;background:#e8f5ec;color:var(--ok);font-weight:700;font-size:12px;padding:2px 7px;border-radius:4px;margin-left:4px}
-footer{margin:18px 32px 0;padding-top:12px;border-top:1px solid var(--line);display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);flex-wrap:wrap;gap:8px}
-@media (max-width:700px){main{grid-template-columns:1fr;padding:18px 16px 0}header{padding:18px 16px}footer{margin:16px 16px 0}}
-@page{size:Letter;margin:0.35in}
-@media print{body{background:#fff;font-size:12.6px}.page{box-shadow:none;max-width:none}header{padding:16px 22px}main{padding:14px 22px 0;gap:12px 22px}footer{margin:12px 22px 0}h1{font-size:25px}li{padding:2.5px 0 2.5px 22px}th,td{padding:3.5px 7px}.links a{padding:6px 10px;font-size:11px}.why{padding:7px 10px}}
+.note{color:var(--muted);font-size:.95rem;margin-top:14px}
+.ex{margin-top:14px;background:var(--navy-d) var(--stars);color:#fff;border-radius:12px;padding:14px 18px}
+
+/* checklist */
+.todo{list-style:none;margin:0;padding:0;display:grid;gap:10px;max-width:760px}
+.todo label{display:flex;gap:14px;align-items:flex-start;background:#fff;border:2px solid var(--line);border-radius:12px;padding:14px 16px;cursor:pointer;transition:border-color .2s,background-color .2s}
+.todo input{width:22px;height:22px;accent-color:var(--ok);flex:none;margin:2px 0 0}
+.todo label:has(input:checked){border-color:var(--ok);background:#f1faf3}
+.todo label:has(input:checked) b{text-decoration:line-through;color:var(--muted)}
+.todo small{display:block;color:var(--muted);font-size:.9rem}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+
+footer{background:var(--navy-dd);color:#9098bd;font-size:.9rem;padding:22px 0}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+footer a{color:#fff;font-weight:700;text-decoration:none}
+
+@media (max-width:980px){.cards{grid-template-columns:repeat(2,1fr)}.walk,.demo{grid-template-columns:1fr;justify-items:center}.slider{grid-template-columns:1fr;justify-items:center;text-align:center}.snav,.dots{justify-content:center}.tb{grid-template-columns:1fr}}
+@media (max-width:560px){.cards{grid-template-columns:1fr}.btn{width:100%;justify-content:center}.phone{height:720px}th,td{padding:10px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<div class="page">
-<div class="bar"></div>
-<header>
-<div>
-<h1>FAM Towing <span>Website Update</span></h1>
-<p>What the new site does, how it connects to Towbook, and what we need to go live · Nov 26, 2026</p>
+<div class="flag"></div>
+<section class="hero">
+<div class="wrap">
+<div class="kicker">★ Website showcase · Built by ArmaniB2B.com</div>
+<h1>FAM Towing's <em>new website</em></h1>
+<p>Everything in one place: a 1-minute walkthrough, the live site to tap through, how it connects to Towbook, your prices, and the few things we need from you to go live.</p>
+<div class="cta">
+<button class="btn b-red" data-go="walk"><svg class="ico" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></svg>Watch the walkthrough</button>
+<a class="btn b-white" href="../" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>Open the live site</a>
+<button class="btn b-ghost" data-go="demo">Try it on a phone</button>
+<a class="btn b-ghost" href="FAM-Towing-Website-Guide.pdf" download>Download 1-page PDF</a>
 </div>
-<div class="links">
-<a href="https://armanib2b.github.io/famtowing-preview/">Open the site</a>
-<a class="alt" href="https://armanib2b.github.io/famtowing-preview/guide/walkthrough.mp4">Watch 1-min video</a>
+<div class="stats"><span><b>20</b> pages</span><span><b>Instant</b> itemized prices</span><span><b>Bookings → Towbook</b> calls</span><span><b>5.0</b> Google rating shown</span></div>
 </div>
-</header>
+</section>
 
-<main>
-<section>
+<nav class="tabs" aria-label="Showcase sections"><div class="wrap" role="tablist">
+<button class="tab" role="tab" data-tab="overview"><span class="n">1</span>Overview</button>
+<button class="tab" role="tab" data-tab="walk"><span class="n">2</span>Walkthrough</button>
+<button class="tab" role="tab" data-tab="demo"><span class="n">3</span>Live demo</button>
+<button class="tab" role="tab" data-tab="towbook"><span class="n">4</span>Towbook</button>
+<button class="tab" role="tab" data-tab="prices"><span class="n">5</span>Prices</button>
+<button class="tab" role="tab" data-tab="next"><span class="n">6</span>Next steps</button>
+</div></nav>
+
+<main class="wrap">
+<section class="panel" id="p-overview" role="tabpanel">
 <h2>What the site does</h2>
-<ul class="does">
-<li><b>Call or text in one tap</b>: sticky buttons on every page</li>
-<li><b>Instant, itemized price</b> in 4 taps, no callback needed</li>
-<li><b>Books the job straight into Towbook</b> with a call number</li>
-<li><b>Prices out in the open</b>, every extra fee explained</li>
-<li><b>Myths &amp; FAQs</b> that answer cash customers' doubts</li>
-<li><b>5.0 Google rating</b> + one-tap "leave a review" link</li>
-<li><b>Your real truck photos</b>, Instagram, logo and colors</li>
-<li><b>Built for Google search</b>: a page per service and city</li>
-</ul>
+<p class="lead">Built for cash customers: easy to call, easy to price, easy to book. In your truck's colors, with your logo and your real photos.</p>
+<div class="cards">
+<div class="card"><div class="i"><svg class="ico" viewBox="0 0 24 24"><path d="M5 4h3.2l1.9 4.8-2.4 1.5a11 11 0 0 0 6 6l1.5-2.4L20 15.8V19a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></div><h3>One-tap call &amp; text</h3><p>Sticky Call / Text / Price buttons on every page, on every phone.</p></div>
+<div class="card"><div class="i"><svg class="ico" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.8"/><path d="M6 9.5v5M18 9.5v5"/></svg></div><h3>Instant price</h3><p>4 quick taps and the customer sees an itemized price. No callback needed.</p></div>
+<div class="card"><div class="i"><svg class="ico" viewBox="0 0 24 24"><path d="M4.5 12.5l5 5 10-11"/></svg></div><h3>Books into Towbook</h3><p>"Book my truck" creates a real call on your dispatch board.</p></div>
+<div class="card"><div class="i"><svg class="ico" viewBox="0 0 24 24"><path d="M12 2.8l8 3v6.1c0 5-3.4 8.3-8 9.4-4.6-1.1-8-4.4-8-9.4V5.8z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div><h3>No-surprise pricing</h3><p>Every rate and extra fee explained, so customers trust the price.</p></div>
+<div class="card"><div class="i"><svg class="ico" viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3-4.6-4.4 6.3-.9z"/></svg></div><h3>Reviews that sell</h3><p>5.0 Google rating up front and a one-tap "leave a review" link.</p></div>
+<div class="card"><div class="i"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9.3 9.2a2.8 2.8 0 1 1 3.9 2.6c-.7.3-1.2 1-1.2 1.8v.6M12 17.4v.1"/></svg></div><h3>Myths &amp; FAQs</h3><p>Answers the doubts that stop people from calling.</p></div>
+<div class="card"><div class="i"><svg class="ico" viewBox="0 0 24 24"><path d="M2.5 16.5V9h6.5l2.5 4h10v3.5"/><path d="M11.5 13l6-6.5h2V10a1.5 1.5 0 0 1-3 0"/><circle cx="6.5" cy="17.5" r="2"/><circle cx="17.5" cy="17.5" r="2"/></svg></div><h3>Your real work</h3><p>Job photos from your Google listing, plus your Instagram posts.</p></div>
+<div class="card"><div class="i"><svg class="ico" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></div><h3>Found on Google</h3><p>A page for every service and every city you cover.</p></div>
+</div>
+<div class="next"><button class="btn b-red" data-go="walk">Next: the walkthrough →</button></div>
 </section>
 
-<section>
+<section class="panel" id="p-walk" role="tabpanel" hidden>
+<h2>The walkthrough</h2>
+<p class="lead">Watch the 1-minute video, or click through each screen at your own pace.</p>
+<div class="walk">
+<div><div class="video"><video src="walkthrough.mp4" controls playsinline preload="metadata" poster="screens/poster.webp"></video></div><p class="vcap">1 min · sound on</p></div>
+<div class="slider" aria-live="polite">
+<div class="shot" id="shot"><img id="shotImg" src="screens/01.webp" alt=""></div>
+<div class="scap">
+<div class="step" id="sStep"></div>
+<h3 id="sHead"></h3>
+<p id="sText"></p>
+<div class="snav"><button class="sbtn" id="prev" aria-label="Previous screen">←</button><button class="sbtn" id="nextShot" aria-label="Next screen">→</button><span id="sCount" style="color:var(--muted);font-weight:700"></span></div>
+<div class="dots" id="dots"></div>
+</div>
+</div>
+</div>
+<div class="next"><button class="btn b-red" data-go="demo">Next: try it yourself →</button></div>
+</section>
+
+<section class="panel" id="p-demo" role="tabpanel" hidden>
+<div class="demo">
+<div class="phone"><iframe id="demoFrame" title="FAM Towing website on a phone" loading="lazy" data-src="../"></iframe></div>
+<div>
+<h2>Try it yourself</h2>
+<p class="lead">This is the real website running inside a phone. Tap around just like a customer would.</p>
+<ul class="try">
+<li>Tap <b>Need a tow</b> and answer the questions to see your price</li>
+<li>Scroll to <b>Prices, out in the open</b> and the myths section</li>
+<li>Tap any truck photo to see it big</li>
+<li>Open the menu (☰) to visit the Prices, Areas and Contact pages</li>
+</ul>
+<div class="warn">⚠ Tapping "Book my truck" here creates a <u>real call</u> in your Towbook. Cancel any test bookings afterward.</div>
+<div class="cta"><a class="btn b-red" href="../" target="_blank" rel="noopener">Open full screen</a><a class="btn b-line" href="../quote/" target="_blank" rel="noopener">Instant price page</a><a class="btn b-line" href="../review/" target="_blank" rel="noopener">Review page</a></div>
+</div>
+</div>
+<div class="next"><button class="btn b-red" data-go="towbook">Next: Towbook →</button></div>
+</section>
+
+<section class="panel" id="p-towbook" role="tabpanel" hidden>
 <h2>Connected to Towbook</h2>
-<ul class="yes">
-<li><b>Website bookings become Towbook calls</b> automatically, under Cash/Private Retail Customer, with the price in PO # <span class="tag">Tested: call #1431</span></li>
-<li><b>You get Towbook's alert</b> (mobile + desktop) for each one</li>
-<li><b>Website prices = your Towbook cash prices</b></li>
-</ul>
-<ul class="no" style="margin-top:6px">
-<li>Live driver ETA / "on the way" status back to the site</li>
+<p class="lead">Here's what happens when a customer books on the website:</p>
+<div class="tb">
+<div class="flow"><span>Customer books on the site</span><i>→</i><span>Your Towbook web request form</span><i>→</i><span>New call on your board</span><i>→</i><span>Your phone gets the alert</span></div>
+<div class="board"><img src="screens/07.webp" alt="Towbook dispatch board showing test call 1431 from the website"><p>The real test: call <b>#1431</b> came in from the website under <b>Cash/Private Retail Customer</b>, with the price the customer saw (<b>WEB $100</b>) in the PO # field.</p></div>
+<div class="box yes"><h3>✓ Working now</h3><ul>
+<li>Website bookings become Towbook calls automatically</li>
+<li>Towbook's mobile + desktop alert for each booking</li>
+<li>Pickup, drop-off, vehicle, keys / rolls / AWD answers and the urgent flag in the call notes</li>
+<li>Website prices match your Towbook cash prices</li></ul></div>
+<div class="box no"><h3>× Not possible yet</h3><ul>
+<li>Live driver ETA or "on the way" status back on the site</li>
 <li>Pulling trucks, drivers or quotes out of Towbook</li>
-<li>Texting quotes from Towbook (it only emails them)</li>
-</ul>
-<p class="why"><b>Why:</b> Towbook has no public API for websites. The only way in is your own web request form, and that's what we use. Customer texts can be added with Twilio. For more, ask Towbook support for API access.</p>
+<li>Towbook texting quotes (it can only email them)</li></ul></div>
+<div class="why"><b>Why:</b> Towbook doesn't offer a public API (a way for other software to plug in). The one open door is your own web request form, and that's exactly what the site uses. Two ways to go further: <b>Twilio</b> (about $20) lets the site text customers automatically, and Towbook support (support@towbook.com) can be asked for API access.</div>
+</div>
+<div class="next"><button class="btn b-red" data-go="prices">Next: your prices →</button></div>
 </section>
 
-<section>
+<section class="panel" id="p-prices" role="tabpanel" hidden>
 <h2>Your prices on the site</h2>
+<p class="lead">Copied from your Towbook "Cash/Private Retail Customer" account. The price calculator uses these exact numbers.</p>
 <table>
-<tr><th>From Towbook</th><th>Light duty</th><th>Medium duty</th></tr>
+<thead><tr><th></th><th>Light duty</th><th>Medium duty</th></tr></thead>
+<tbody>
 <tr><td>Tow hook-up</td><td><b>$100</b></td><td><b>$125</b></td></tr>
-<tr><td>Drive to customer</td><td colspan="2">First 5 mi free, then <b>$2/mi</b></td></tr>
-<tr><td>To drop-off</td><td>5 free, then <b>$4/mi</b></td><td>5 free, then <b>$4.50/mi</b></td></tr>
-<tr><td>Jump · Tire · Lockout</td><td><b>$60 · $65 · $75</b></td><td><b>$70 · $85 · $75</b></td></tr>
+<tr><td>Drive to customer</td><td colspan="2">First 5 miles free, then <b>$2/mile</b></td></tr>
+<tr><td>To the drop-off</td><td>First 5 free, then <b>$4/mile</b></td><td>First 5 free, then <b>$4.50/mile</b></td></tr>
+<tr><td>Jump start · Tire · Lockout</td><td><b>$60 · $65 · $75</b></td><td><b>$70 · $85 · $75</b></td></tr>
 <tr><td>Dollies · Winching</td><td><b>$30 · $75</b></td><td><b>$40 · $100</b></td></tr>
-<tr><td>Storage · Cancel/GOA</td><td><b>$40/day · $30</b></td><td><b>$50/day · $30</b></td></tr>
+<tr><td>Storage · Cancel / GOA</td><td><b>$40/day · $30</b></td><td><b>$50/day · $30</b></td></tr>
+</tbody>
 </table>
-<p class="note">Teslas/EVs: always "call for exact price." Motorcycles: off until you have dollies. If you change a price in Towbook, tell us and the site gets updated.</p>
+<div class="ex"><b>Example:</b> Car broke down in Stone Mountain (about 10 mi from the yard), going 5–10 miles: $100 hook-up + $10 to get there + $0–20 loaded = <b>$110–$130</b> on the customer's screen.</div>
+<p class="note">Teslas / EVs: always "call for exact price." Motorcycles: off until you have dollies. Fuel delivery: "call" until a price is added in Towbook. Change a price in Towbook, tell us, and the site gets updated to match.</p>
+<div class="next"><button class="btn b-red" data-go="next">Next: what we need →</button></div>
 </section>
 
-<section>
+<section class="panel" id="p-next" role="tabpanel" hidden>
 <h2>What we need from you</h2>
-<ol class="todo" style="margin:0;padding:0;list-style:none">
-<li><b>Your OK</b> + access to the famtowing.com hosting, so we can put it live</li>
-<li><b>Medium-duty hook-up:</b> Towbook says $125. Is it $125 or $150?</li>
-<li><b>Add a fuel delivery price</b> in Towbook (site says "call" until then)</li>
-<li><b>Google listing:</b> point the "Quote" button to famtowing.com/quote</li>
-<li><b>Cancel test call #1431</b> in Towbook</li>
-<li><i>Optional:</i> Twilio (about $20) so customers get automatic texts</li>
-</ol>
-<p class="note">Handy links once live: <b>famtowing.com/quote</b> (instant price) · <b>famtowing.com/review</b> (text it to customers after a job)</p>
+<p class="lead">A short list to go live. Check them off as you go (saved on this device).</p>
+<ul class="todo">
+<li><label><input type="checkbox" data-k="ok"><span><b>Give the go-ahead + hosting access</b><small>So the site can go live on famtowing.com.</small></span></label></li>
+<li><label><input type="checkbox" data-k="med"><span><b>Confirm the medium-duty hook-up</b><small>Towbook says $125. Is it $125 or $150?</small></span></label></li>
+<li><label><input type="checkbox" data-k="fuel"><span><b>Add a fuel delivery price in Towbook</b><small>The site says "call for price" until then.</small></span></label></li>
+<li><label><input type="checkbox" data-k="gbp"><span><b>Update your Google listing</b><small>Point the "Quote" button to famtowing.com/quote, where customers see the price.</small></span></label></li>
+<li><label><input type="checkbox" data-k="test"><span><b>Cancel test call #1431 in Towbook</b><small>It came from our website test.</small></span></label></li>
+<li><label><input type="checkbox" data-k="sms"><span><b>Optional: Twilio for automatic texts</b><small>About $20 to register. Customers get "we got your request" texts.</small></span></label></li>
+</ul>
+<div class="links"><a class="btn b-red" href="../" target="_blank" rel="noopener">Open the live site</a><a class="btn b-line" href="FAM-Towing-Website-Guide.pdf" download>Download the 1-page PDF</a><a class="btn b-line" href="https://armanib2b.com" target="_blank" rel="noopener">Questions? ArmaniB2B.com</a></div>
 </section>
 </main>
 
-<footer><span>Prepared for FAM Towing LLC</span><span>Built by <b>ArmaniB2B.com</b></span></footer>
-</div>
+<footer><div class="wrap"><span>Prepared for FAM Towing LLC</span><span>Built by <a href="https://armanib2b.com" target="_blank" rel="noopener">ArmaniB2B.com</a></span></div></footer>
+
+<script>
+(() => {
+  const STEPS = [
+    ['The homepage', 'Call or text in one tap', 'Big Call and Text buttons, your 5.0 Google rating, and a sticky Call / Text / Price bar at the bottom of every page.'],
+    ['Step 1', 'Pick the problem', 'Tow, dead battery, locked out, flat tire, out of gas or not sure. One tap starts the price.'],
+    ['Step 2', 'Asks what dispatch asks', 'Vehicle type, keys, does it roll and steer, AWD or 4x4, so the right truck goes out.'],
+    ['Step 3', 'Where they are + drop-off', 'GPS pin or pick the area, the exact spot, where it’s going and about how far.'],
+    ['Step 4', 'Instant price, itemized', 'Hook-up, drive to them and loaded miles, using your Towbook cash rates. Range shows when miles are approximate.'],
+    ['Step 5', 'Booked, with a call number', 'The customer sees their call number and price right away. No waiting on a callback.'],
+    ['Behind the scenes', 'It lands in Towbook', 'Real test call #1431: Cash/Private Retail Customer, price in PO #, and your phone gets the alert.'],
+    ['Prices page', 'Prices out in the open', 'What most tow companies won’t show. Builds trust with cash customers.'],
+    ['No surprises', 'Every extra explained', 'Locked keys, no key, broken wheel, winching, storage and cancellations, each with its price.'],
+    ['Common questions', 'Towing myths, busted', 'Short answers to the doubts that stop people from calling.'],
+    ['Reviews', 'Your 5.0 rating, front and center', 'Links straight to your Google reviews, plus a one-tap “leave a review” page to text customers.'],
+    ['Your work', 'Real jobs, real trucks', 'Photos from your Google listing. Tap any one to see it big.'],
+  ];
+  const $ = (s) => document.querySelector(s);
+  const tabs = [...document.querySelectorAll('.tab')];
+  const panels = [...document.querySelectorAll('.panel')];
+  const frame = $('#demoFrame');
+  const show = (id, scroll) => {
+    if (!document.getElementById('p-' + id)) id = 'overview';
+    tabs.forEach((t) => t.setAttribute('aria-selected', String(t.dataset.tab === id)));
+    panels.forEach((p) => { p.hidden = p.id !== 'p-' + id; });
+    if (id === 'demo' && !frame.src) frame.src = frame.dataset.src;
+    if (id !== 'walk') { const v = document.querySelector('video'); if (v) v.pause(); }
+    try { history.replaceState(null, '', '#' + id); } catch (e) {}
+    if (scroll) document.querySelector('.tabs').scrollIntoView({ behavior: 'smooth' });
+  };
+  tabs.forEach((t) => t.addEventListener('click', () => show(t.dataset.tab, false)));
+  document.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => show(b.dataset.go, true)));
+  show((location.hash || '#overview').slice(1), false);
+  window.addEventListener('hashchange', () => show((location.hash || '#overview').slice(1), false));
+
+  // screen-by-screen slider
+  let at = 0;
+  const dots = $('#dots');
+  STEPS.forEach((s, i) => { const d = document.createElement('button'); d.className = 'dot'; d.setAttribute('aria-label', 'Screen ' + (i + 1)); d.onclick = () => go(i); dots.appendChild(d); });
+  const go = (i) => {
+    at = (i + STEPS.length) % STEPS.length;
+    const n = String(at + 1).padStart(2, '0');
+    $('#shotImg').src = 'screens/' + n + '.webp';
+    $('#shotImg').alt = STEPS[at][1];
+    $('#shot').classList.toggle('wide', at === 6);
+    $('#sStep').textContent = STEPS[at][0];
+    $('#sHead').textContent = STEPS[at][1];
+    $('#sText').textContent = STEPS[at][2];
+    $('#sCount').textContent = (at + 1) + ' / ' + STEPS.length;
+    [...dots.children].forEach((d, k) => d.setAttribute('aria-current', String(k === at)));
+  };
+  $('#prev').onclick = () => go(at - 1);
+  $('#nextShot').onclick = () => go(at + 1);
+  document.addEventListener('keydown', (e) => {
+    if ($('#p-walk').hidden) return;
+    if (e.key === 'ArrowRight') go(at + 1);
+    if (e.key === 'ArrowLeft') go(at - 1);
+  });
+  let sx = null;
+  $('#shot').addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; }, { passive: true });
+  $('#shot').addEventListener('touchend', (e) => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 40) go(at + (dx < 0 ? 1 : -1)); sx = null; });
+  STEPS.forEach((s, i) => { const im = new Image(); im.src = 'screens/' + String(i + 1).padStart(2, '0') + '.webp'; });
+  go(0);
+
+  // checklist remembered on this device
+  document.querySelectorAll('.todo input').forEach((c) => {
+    const k = 'famshow_' + c.dataset.k;
+    try { c.checked = localStorage.getItem(k) === '1'; } catch (e) {}
+    c.addEventListener('change', () => { try { localStorage.setItem(k, c.checked ? '1' : '0'); } catch (e) {} });
+  });
+})();
+</script>
 </body>
 </html>

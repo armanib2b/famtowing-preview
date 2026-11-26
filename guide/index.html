@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>FAM Towing Website Update</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,800..900&family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+:root{--navy:#1b2a7a;--navy-d:#0f1747;--red:#d41f2d;--ink:#0e1430;--muted:#596079;--line:#d9dce8;--paper:#f6f5f1;--ok:#137a3a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 15px/1.45 Barlow,system-ui,sans-serif}
+.page{max-width:860px;margin:0 auto;background:#fff;padding:0 0 26px;box-shadow:0 10px 40px -20px rgba(15,23,71,.4)}
+.bar{height:10px;background:linear-gradient(var(--navy),var(--navy)) left/26% 100% no-repeat,repeating-linear-gradient(180deg,var(--red) 0 2.5px,#fff 2.5px 5px)}
+header{background:var(--navy-d);color:#fff;padding:22px 32px 20px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+h1,h2{font-family:Archivo,"Arial Black",sans-serif;font-stretch:112%;font-weight:900;text-transform:uppercase;margin:0;line-height:1}
+h1{font-size:30px}
+h1 span{color:#ff4c5b}
+header p{margin:6px 0 0;color:#c9cfe8;font-size:14px}
+.links{display:flex;gap:10px;flex-wrap:wrap}
+.links a{display:inline-block;background:var(--red);color:#fff;text-decoration:none;font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:9px 13px;border-radius:7px}
+.links a.alt{background:transparent;border:2px solid #fff;padding:7px 11px}
+main{padding:20px 32px 0;display:grid;grid-template-columns:1fr 1fr;gap:18px 28px}
+section{min-width:0}
+.full{grid-column:1/-1}
+h2{font-size:15px;color:var(--navy);letter-spacing:.02em;margin:0 0 8px;display:flex;align-items:center;gap:8px}
+h2::before{content:"\2605";color:var(--red);font-size:13px}
+ul{margin:0;padding:0;list-style:none}
+li{padding:4px 0 4px 24px;position:relative}
+li::before{position:absolute;left:0;top:4px;font-weight:800}
+.does li::before{content:"\2192";color:var(--red)}
+.yes li::before{content:"\2713";color:var(--ok)}
+.no li::before{content:"\00d7";color:var(--red);font-size:18px;top:1px}
+.todo{counter-reset:t}
+.todo li{counter-increment:t;padding-left:30px}
+.todo li::before{content:counter(t);background:var(--navy);color:#fff;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:12px;top:5px}
+.why{background:var(--paper);border-left:5px solid var(--red);border-radius:6px;padding:9px 12px;margin-top:8px;font-size:14px;color:#353b52}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--line)}
+th{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+td b{color:var(--navy)}
+.note{font-size:12.5px;color:var(--muted);margin:6px 0 0}
+.tag{display:inline-block;background:#e8f5ec;color:var(--ok);font-weight:700;font-size:12px;padding:2px 7px;border-radius:4px;margin-left:4px}
+footer{margin:18px 32px 0;padding-top:12px;border-top:1px solid var(--line);display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);flex-wrap:wrap;gap:8px}
+@media (max-width:700px){main{grid-template-columns:1fr;padding:18px 16px 0}header{padding:18px 16px}footer{margin:16px 16px 0}}
+@page{size:Letter;margin:0.35in}
+@media print{body{background:#fff;font-size:12.6px}.page{box-shadow:none;max-width:none}header{padding:16px 22px}main{padding:14px 22px 0;gap:12px 22px}footer{margin:12px 22px 0}h1{font-size:25px}li{padding:2.5px 0 2.5px 22px}th,td{padding:3.5px 7px}.links a{padding:6px 10px;font-size:11px}.why{padding:7px 10px}}
+</style>
+</head>
+<body>
+<div class="page">
+<div class="bar"></div>
+<header>
+<div>
+<h1>FAM Towing <span>Website Update</span></h1>
+<p>What the new site does, how it connects to Towbook, and what we need to go live · Nov 26, 2026</p>
+</div>
+<div class="links">
+<a href="https://armanib2b.github.io/famtowing-preview/">Open the site</a>
+<a class="alt" href="https://armanib2b.github.io/famtowing-preview/guide/walkthrough.mp4">Watch 1-min video</a>
+</div>
+</header>
+
+<main>
+<section>
+<h2>What the site does</h2>
+<ul class="does">
+<li><b>Call or text in one tap</b>: sticky buttons on every page</li>
+<li><b>Instant, itemized price</b> in 4 taps, no callback needed</li>
+<li><b>Books the job straight into Towbook</b> with a call number</li>
+<li><b>Prices out in the open</b>, every extra fee explained</li>
+<li><b>Myths &amp; FAQs</b> that answer cash customers' doubts</li>
+<li><b>5.0 Google rating</b> + one-tap "leave a review" link</li>
+<li><b>Your real truck photos</b>, Instagram, logo and colors</li>
+<li><b>Built for Google search</b>: a page per service and city</li>
+</ul>
+</section>
+
+<section>
+<h2>Connected to Towbook</h2>
+<ul class="yes">
+<li><b>Website bookings become Towbook calls</b> automatically, under Cash/Private Retail Customer, with the price in PO # <span class="tag">Tested: call #1431</span></li>
+<li><b>You get Towbook's alert</b> (mobile + desktop) for each one</li>
+<li><b>Website prices = your Towbook cash prices</b></li>
+</ul>
+<ul class="no" style="margin-top:6px">
+<li>Live driver ETA / "on the way" status back to the site</li>
+<li>Pulling trucks, drivers or quotes out of Towbook</li>
+<li>Texting quotes from Towbook (it only emails them)</li>
+</ul>
+<p class="why"><b>Why:</b> Towbook has no public API for websites. The only way in is your own web request form, and that's what we use. Customer texts can be added with Twilio. For more, ask Towbook support for API access.</p>
+</section>
+
+<section>
+<h2>Your prices on the site</h2>
+<table>
+<tr><th>From Towbook</th><th>Light duty</th><th>Medium duty</th></tr>
+<tr><td>Tow hook-up</td><td><b>$100</b></td><td><b>$125</b></td></tr>
+<tr><td>Drive to customer</td><td colspan="2">First 5 mi free, then <b>$2/mi</b></td></tr>
+<tr><td>To drop-off</td><td>5 free, then <b>$4/mi</b></td><td>5 free, then <b>$4.50/mi</b></td></tr>
+<tr><td>Jump · Tire · Lockout</td><td><b>$60 · $65 · $75</b></td><td><b>$70 · $85 · $75</b></td></tr>
+<tr><td>Dollies · Winching</td><td><b>$30 · $75</b></td><td><b>$40 · $100</b></td></tr>
+<tr><td>Storage · Cancel/GOA</td><td><b>$40/day · $30</b></td><td><b>$50/day · $30</b></td></tr>
+</table>
+<p class="note">Teslas/EVs: always "call for exact price." Motorcycles: off until you have dollies. If you change a price in Towbook, tell us and the site gets updated.</p>
+</section>
+
+<section>
+<h2>What we need from you</h2>
+<ol class="todo" style="margin:0;padding:0;list-style:none">
+<li><b>Your OK</b> + access to the famtowing.com hosting, so we can put it live</li>
+<li><b>Medium-duty hook-up:</b> Towbook says $125. Is it $125 or $150?</li>
+<li><b>Add a fuel delivery price</b> in Towbook (site says "call" until then)</li>
+<li><b>Google listing:</b> point the "Quote" button to famtowing.com/quote</li>
+<li><b>Cancel test call #1431</b> in Towbook</li>
+<li><i>Optional:</i> Twilio (about $20) so customers get automatic texts</li>
+</ol>
+<p class="note">Handy links once live: <b>famtowing.com/quote</b> (instant price) · <b>famtowing.com/review</b> (text it to customers after a job)</p>
+</section>
+</main>
+
+<footer><span>Prepared for FAM Towing LLC</span><span>Built by <b>ArmaniB2B.com</b></span></footer>
+</div>
+</body>
+</html>

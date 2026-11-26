@@ -8,6 +8,9 @@
     // Optional: paste a form endpoint (Formspree, Basin, etc.) to ALSO get every
     // quote request by email. Leave blank and requests go out by text message.
     formEndpoint: '',
+    // Towbook relay (towbook-relay/worker.js on Cloudflare). When set, "Book my truck" creates the
+    // call in Towbook automatically. Leave blank and bookings go out by text message instead.
+    towbookRelay: 'https://famtowing-towbook.armanib2b.workers.dev/',
     // Google listing for FAM Towing LLC.
     placeId: 'ChIJ1QdDAAGt9YgRkrMPEdow3hk',
     // Optional: a Google Maps JavaScript API key (Places API enabled, restricted to
@@ -150,6 +153,8 @@
       geoStatus.classList.remove('ok');
       $$('.q-err', quote).forEach((e) => { e.textContent = ''; });
       $('.q-sent', quote).textContent = '';
+      $('.q-booking', quote).hidden = true;
+      $('.q-manual', quote).hidden = false;
       cur = 0;
     };
     const validate = () => {
@@ -239,12 +244,14 @@
       if ((P.call_for_price || []).indexOf(state.vehicle) !== -1) return { call: true, why: (P.call_reason && P.call_reason[state.vehicle]) || 'This vehicle is priced by dispatch. One quick call.' };
       const M = P.medium || {};
       const isMed = (M.vehicles || []).indexOf(state.vehicle) !== -1;
-      if (isMed && (M.no_service || []).indexOf(state.service) !== -1) return { call: true, why: 'Medium-duty lockouts are priced by dispatch. One quick call.' };
-      const base = isMed ? (state.service === 'Tow' ? M.tow_base : M.road_base) : svc.base;
+      if (svc.call) return { call: true, why: svc.why || 'One quick call for price.' };
+      const medRoad = M.road && M.road[state.service];
+      if (isMed && state.service !== 'Tow' && medRoad === undefined) return { call: true, why: 'This one is priced by dispatch for medium-duty vehicles. One quick call.' };
+      const base = isMed ? (state.service === 'Tow' ? M.tow_base : medRoad) : svc.base;
       const label = isMed && state.service === 'Tow' ? M.tow_label : svc.label + (isMed ? ' (medium duty)' : '');
       const lines = [[label, money(base)]];
       let lo = base, hi = base, note = '';
-      const er = Object.assign({}, P.enroute || {}, isMed && M.enroute_per_mile ? { per_mile: M.enroute_per_mile } : {});
+      const er = P.enroute || {};
       const d = roadMilesFromBase();
       if (!d) return { call: true, why: 'We couldn\u2019t tell how far you are from our yard. One quick call and you\u2019ll have your price.' };
       const paid = Math.max(0, d.mi - (er.free_miles || 0));
@@ -259,7 +266,7 @@
         let [a, b] = (state.miles || '0-5').split('-').map(Number);
         if (a < 0) { a = 0; b = 10; note = 'Priced for up to 10 loaded miles. Dispatch confirms the exact distance.'; }
         if (b > P.max_auto_miles) return { call: true, why: 'Long-distance tows get a custom price. One quick call.' };
-        const inc = svc.included_miles || 0, per = svc.per_mile || 0;
+        const inc = svc.included_miles || 0, per = (isMed && M.loaded_per_mile) || svc.per_mile || 0;
         const xa = Math.max(0, a - inc) * per, xb = Math.max(0, b - inc) * per;
         lines.push(['To your drop-off (about ' + a + '\u2013' + b + ' mi, first ' + inc + ' free, then ' + money2(per) + '/mi)', xb === 0 ? '$0' : (xa === xb ? money(xb) : money(xa) + '\u2013' + money(xb))]);
         lo += xa; hi += xb;
@@ -324,7 +331,37 @@
       show(steps.length - 1);
       engaged = true;
       track('quote_submit', { service: state.service || 'unknown' });
-      if (CFG.formEndpoint) {
+      if (CFG.towbookRelay) {
+        const booking = $('.q-booking', quote), manual = $('.q-manual', quote);
+        const bh = $('.q-booked-h', quote), bs = $('.q-booked-sub', quote);
+        booking.hidden = false; manual.hidden = true; booking.classList.remove('ok');
+        bh.textContent = 'Sending to dispatch\u2026'; bs.textContent = 'One second.';
+        const priceText = priced && !priced.call ? (priced.lo === priced.hi ? money(priced.lo) : money(priced.lo) + '\u2013' + money(priced.hi)) : '';
+        const payload = {
+          service: state.service, vehicle: state.vehicle, vehicleDetail: val('vehicleDetail'),
+          location: val('location'), lat: state.coords ? state.coords.lat : '', lng: state.coords ? state.coords.lng : '',
+          dest: val('dest'), miles: state.miles && state.miles.charAt(0) !== '-' ? state.miles.replace('-', '\u2013') : (state.miles ? 'not sure' : ''),
+          area: state.area, keys: radio('keys'), rolls: radio('rolls'), awd: radio('awd'),
+          unsafe: checked('unsafe'), military: checked('military'),
+          name: val('custName'), phone: val('phone'), price: priceText, company: val('company')
+        };
+        fetch(CFG.towbookRelay, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
+          .then((r) => r.json().then((j) => ({ ok: r.ok && j.ok, j })))
+          .then(({ ok, j }) => {
+            if (!ok) throw new Error('relay');
+            booking.classList.add('ok');
+            bh.textContent = 'You\u2019re booked!';
+            bs.textContent = (j.callNumber ? 'Your call number is #' + j.callNumber + '. ' : '')
+              + 'Dispatch has it right now and will text your ETA to ' + val('phone') + '.'
+              + (priceText ? ' Your price: ' + priceText + '.' : '');
+            track('towbook_booked', { service: state.service || 'unknown', call: j.callNumber || '' });
+          })
+          .catch(() => {
+            booking.hidden = true; manual.hidden = false;
+            $('.q-sent', quote).textContent = 'Couldn\u2019t reach dispatch online. Tap below to text it instead.';
+            track('towbook_failed', { service: state.service || 'unknown' });
+          });
+      } else if (CFG.formEndpoint) {
         const st = $('.q-sent', quote);
         st.textContent = 'Sending to dispatch…';
         fetch(CFG.formEndpoint, {

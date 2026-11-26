@@ -602,3 +602,11 @@ strong{font-weight:700}
 .pv-bar a{color:#fff;font-weight:800}
 .ftr-bot a{color:#c3c9e3;font-weight:700;text-decoration-color:rgba(255,255,255,.3)}
 .ftr-bot a:hover{color:#fff}
+
+/* booking -> Towbook */
+.hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0}
+.q-booking{text-align:center;padding:6px 0 4px}
+.q-booking .btn{width:100%;margin-top:6px}
+.q-check{width:72px;height:72px;margin:8px auto 4px;border-radius:50%;display:grid;place-items:center;font-size:2.2rem;background:var(--paper-2);color:var(--muted);transition:background-color .3s,color .3s,transform .3s var(--ease)}
+.q-booking.ok .q-check{background:#137a3a;color:#fff;transform:scale(1.06)}
+.q-booking[hidden],.q-manual[hidden]{display:none!important}

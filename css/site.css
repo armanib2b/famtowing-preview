@@ -612,3 +612,8 @@ strong{font-weight:700}
 .q-booking[hidden],.q-manual[hidden]{display:none!important}
 
 .in-frame .pv-bar{display:none}
+
+/* discount notes */
+.q-disc-note{font-size:.86rem;color:var(--muted);margin:-4px 0 12px}
+.price-disc{display:flex;gap:10px;align-items:flex-start;margin:18px 0 0;background:#fff;border:2px solid var(--line);border-left:6px solid var(--red);border-radius:10px;padding:12px 16px;color:#353b52}
+.price-disc .ico{color:var(--red);font-size:1.2rem;flex:none;margin-top:2px}

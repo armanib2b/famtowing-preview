@@ -274,7 +274,8 @@
         if (radio('rolls') === 'No') { lines.push(['Doesn\u2019t roll/steer (dollies or go-jacks)', 'dispatch confirms']); note = 'Dollies or go-jacks can add to the price. Dispatch confirms before rolling.'; }
         if (radio('keys') === 'No') { lines.push(['No key (steering/park lock may need go-jacks)', 'dispatch confirms']); note = 'Without a key the car may need go-jacks or skates to load. Dispatch confirms before rolling.'; }
       }
-      if (checked('military')) lines.push(['Military discount', 'applied by dispatch']);
+      const disc = [checked('military') ? 'veteran/military' : '', checked('senior') ? 'senior' : ''].filter(Boolean).join(' + ');
+      if (disc) { lines.push(['Discount requested (' + disc + ')', 'verified first']); if (!note) note = 'Your ' + disc + ' discount is applied after FAM Towing verifies eligibility (ID check). Price shown is before discount.'; }
       return { lo: Math.round(lo), hi: Math.round(hi), lines, note };
     };
     const renderPrice = () => {
@@ -319,7 +320,8 @@
       if (priced && !priced.call) lines.push('Price shown online: ' + (priced.lo === priced.hi ? money(priced.lo) : money(priced.lo) + '\u2013' + money(priced.hi)));
       if (val('custName')) lines.push('Name: ' + val('custName'));
       lines.push('Callback: ' + val('phone'));
-      if (checked('military')) lines.push('Military discount: yes');
+      const discReq = [checked('military') ? 'veteran/military' : '', checked('senior') ? 'senior' : ''].filter(Boolean).join(' + ');
+      if (discReq) lines.push('DISCOUNT REQUESTED: ' + discReq + ' (verify ID before applying)');
       return lines.join('\n');
     };
 
@@ -343,7 +345,8 @@
           location: val('location'), lat: state.coords ? state.coords.lat : '', lng: state.coords ? state.coords.lng : '',
           dest: val('dest'), miles: state.miles && state.miles.charAt(0) !== '-' ? state.miles.replace('-', '\u2013') : (state.miles ? 'not sure' : ''),
           area: state.area, keys: radio('keys'), rolls: radio('rolls'), awd: radio('awd'),
-          unsafe: checked('unsafe'), military: checked('military'),
+          unsafe: checked('unsafe'), military: checked('military'), senior: checked('senior'),
+          discount: [checked('military') ? 'Veteran/military' : '', checked('senior') ? 'Senior' : ''].filter(Boolean).join(' + '),
           name: val('custName'), phone: val('phone'), price: priceText, company: val('company')
         };
         fetch(CFG.towbookRelay, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
